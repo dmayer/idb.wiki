@@ -3,7 +3,7 @@ It is still a work in progress but already provides a bunch of (hopefully) usefu
 
 # Documentation
 
-* [Getting Started](Getting Started)
-* [idb Usage](idb Usage)
-* [idb Command Reference](idb Command Reference)
-* [How-To: SSHing via USB](How-To: SSH via USB)
+* [[Getting Started|Getting Started]]
+* [[idb Usage|idb Usage]]
+* [[idb Command Reference|idb Command Reference]]
+* [[How-To: SSHing via USB|How-To: SSH via USB]]
