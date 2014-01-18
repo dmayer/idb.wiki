@@ -42,3 +42,8 @@
 * Configure the device parameters in the File -> Preferences menu. 
 * Connect to the device using the Device -> USB Device menu.
 * There will be a status dialog opening up which allows you to install some additional tools automatically. IF you don't do this, there will likely be crashes.
+
+## Problems?
+Get in touch!
+* @DanlAMayer
+* mayer [_at_] cysec.org
