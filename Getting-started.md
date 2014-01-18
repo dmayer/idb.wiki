@@ -1,4 +1,4 @@
-# Quickstart OS X
+## Quickstart OS X
 
 * Install ruby
 * `gem install bundler`
@@ -9,7 +9,7 @@
 * `ruby gidb.rb`
 
 
-# Detailed Install Guide
+## Detailed Install Guide
 
 * Ruby (tested with 1.9 and 2.0)
   * With bundler (`gem install bundler`)
@@ -32,12 +32,12 @@
 
 * Run `ruby gidb.rb`
 
-# Device Requirements
+## Device Requirements
 * Jailbroken iOS 6 or 7 (most things tested on 7, but 6 is safer for now).
 * SSH server running (get it from Cydia)
 * `apt-get` or `aptitude` (get it from Cydia)
 
-# Configuration
+## Configuration
 
 * Configure the device parameters in the File -> Preferences menu. 
 * Connect to the device using the Device -> USB Device menu.
