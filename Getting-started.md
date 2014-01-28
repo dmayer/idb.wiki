@@ -1,6 +1,6 @@
 ## Quickstart OS X
 
-* Install ruby
+* Install ruby (1.9 and 2.1 are known to work. **Don't use 2.0**)
 * `gem install bundler`
 * `brew install qt cmake usbmuxd libimobiledevice`
 * `git clone --recursive git@github.com:dmayer/idb.git`
@@ -11,7 +11,7 @@
 
 ## Detailed Install Guide
 
-* Ruby (tested with 1.9 and 2.0)
+* Ruby (tested with 1.9 and 2.1. **2.0 does not work properly due to [qtbindings](https://github.com/ryanmelt/qtbindings) problems**)
   * With bundler (`gem install bundler`)
 
 * qt libraries and `cmake` for compiling the qt ruby bindings.
