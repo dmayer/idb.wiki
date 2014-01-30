@@ -4,7 +4,7 @@
   * Shared library support is required! When using `rvm` use `--enable-shared` when installing ruby.
 * `gem install bundler`
 * `brew install qt cmake usbmuxd libimobiledevice`
-* `git clone --recursive git@github.com:dmayer/idb.git`
+* `git clone --recursive https://github.com/dmayer/idb.git`
 * `cd idb`
 * `bundle install`
 * `ruby gidb.rb`
@@ -26,7 +26,7 @@
 
 * Clone the repo 
   * Using `--recursive` to include the `dumpdecrypted` repo (https://github.com/stefanesser/dumpdecrypted).
-  * `git clone --recursive git@github.com:dmayer/idb.git`
+  * `git clone --recursive https://github.com/dmayer/idb.git`
 
 * Bundle install ruby dependencies: `bundle install`
   * This will take a while since qt bindings may need to be compiled.
