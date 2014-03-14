@@ -1,7 +1,9 @@
 ## Quickstart OS X
 
 * Install ruby (1.9.3 and 2.1 are known to work. **Don't use 2.0**)
-  * Shared library support is required! When using `rvm` use `--enable-shared` when installing ruby.
+  * **Shared library support is required!** 
+    * Under `rvm` use `--enable-shared` when installing ruby.
+    * Under `ruby-install`/`chruby` use `-- --enable-shared` when installing ruby.
 * `gem install bundler`
 * `brew install qt cmake usbmuxd libimobiledevice`
 * `git clone --recursive https://github.com/dmayer/idb.git`
