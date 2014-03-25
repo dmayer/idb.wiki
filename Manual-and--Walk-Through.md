@@ -1,12 +1,12 @@
-**DRAFT (under active editing)***
+**DRAFT (under active editing)**
 
 ## Prerequisites
-Follow the [Getting Started] guide to configure your environment and install all of idb's prerequisites.
+Follow the [Getting Started]Getting Started] guide to configure your environment and install all of idb's prerequisites.
 
 ##  Setup
 
 ### Basic SSH Connectivity
-The first time you star-up idb, visit the preference Dialog in the 'File' or 'ruby' menu. In the 'Device Config' tab you can configure how you connect to your iDevice. The 'SSH direclty' option  performs a regular TCP connection to the devices's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is to forward the TCP connection via USB so the 'hostname' field becomes no longer relevant.
+The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how you connect to your iDevice. The 'SSH direclty' option  performs a regular TCP connection to the devices's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is to forward the TCP connection via USB so the 'hostname' field becomes no longer relevant.
 
 ![SSH Setting Dialog](screenshots/idb_ssh_connection_settings.png)
 
@@ -41,7 +41,10 @@ The next step after connecting to the device is to select the application you wo
 * SDK Version
 * Minimum OS Version
 
+![Empty Application Details](screenshots/idb_empty_app_details.png)
+
 ![Application Selection](screenshots/idb_app_selection.png)
+
 ![Application Details](screenshots/idb_app_details.png)
 
 
@@ -52,6 +55,8 @@ The last step to enable all of idb's function is to perform an analysis of the a
 * `PIE`: Is the application compiled as a Position-Independent Executable (PIE) and thus takes advantage of ASLR.
 * `Stack Canaries`: Are stack canaries enabled for the application.
 * `ARC`: Does the application use Automatic Reference Counting (ARC).
+
+![Application Binary Details](screenshots/idb_empty_binary_details.png)
 
 ![Application Binary Details](screenshots/idb_binary_details.png)
 
