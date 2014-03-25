@@ -65,6 +65,8 @@ The first tab of idb's interface provides an easy way to analyze data stored in 
 #### plist Files
 Plist files are used  by most iOS application for structured data storage. Typically they are accessed via iOS's `NSUserDefaults` which  are persisted on the file system in the form of `.plist` files (XML or binary). 
 
+![Listing Plist Files](screenshots/idb_plist_files.png)
+
 
 #### sqlite Databases
 Sqlite support is part of the iOS SDK since early on. Sqlite databases are stored on the file system (generally unencrypted) and can be queried using a limited set of SQL queries.
@@ -74,6 +76,9 @@ Another data leak is the automatic request and response caching performed by `NS
 
 ### URL Handlers
 
+![Listing Registered URL Schemes](screenshots/idb_url_scehems.png)
+
+
 #### Basic Fuzzer
 
 ### Application Binary
@@ -81,6 +86,9 @@ Once "Analyze App Binary" was clicked on the left side of the GUI, the "Applicat
 
 #### Shared Libraries
 The "Shared Libraries" tab allows you list all the external libraries the app references. This allows for the easy discovery of any suspicious frameworks tha may be in use by the app. Internally, idb uses `otool` to analyze the binary.
+
+![Listing Shared Libraries](screenshots/idb_shared_libraries.png)
+
 
 
 #### Strings
