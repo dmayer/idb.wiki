@@ -1,4 +1,3 @@
-# Manual / Walk-Through of idb's Features
 **DRAFT (under active editing)***
 
 ## Prerequisites
