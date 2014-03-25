@@ -41,7 +41,8 @@ The next step after connecting to the device is to select the application you wo
 * SDK Version
 * Minimum OS Version
 
-![](screenshots/idb_connect_to_usb.png)
+![Application Selection](screenshots/idb_app_selection.png)
+![Application Details](screenshots/idb_app_details.png)
 
 
 ## Performing an Analysis of the Application Binary
@@ -51,6 +52,8 @@ The last step to enable all of idb's function is to perform an analysis of the a
 * `PIE`: Is the application compiled as a Position-Independent Executable (PIE) and thus takes advantage of ASLR.
 * `Stack Canaries`: Are stack canaries enabled for the application.
 * `ARC`: Does the application use Automatic Reference Counting (ARC).
+
+![Application Binary Details](screenshots/idb_binary_details.png)
 
 
 
