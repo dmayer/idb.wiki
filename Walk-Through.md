@@ -7,7 +7,10 @@ Follow the [Getting Started] guide to configure your environment and install all
 ##  Setup
 
 ### Basic SSH Connectivity
-The first time you star-up idb, visit the preference Dialog in the 'File' or 'ruby' menu. In the 'Device Config' tab (see Figure 1) you can configure how you connect to your iDevice. The 'SSH direclty' option  performs a regular TCP connection to the devices's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is to forward the TCP connection via USB so the 'hostname' field becomes no longer relevant.
+The first time you star-up idb, visit the preference Dialog in the 'File' or 'ruby' menu. In the 'Device Config' tab you can configure how you connect to your iDevice. The 'SSH direclty' option  performs a regular TCP connection to the devices's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is to forward the TCP connection via USB so the 'hostname' field becomes no longer relevant.
+
+![SSH Setting Dialog](screenshots/idb_ssh_connection_settings.png)
+
 
 ### SSH Port-Forwarding
 The second tab of the settings dialog controls the optional port forwarding between the host running idb ('client') and the iDevice ('server'). The forwarding settings follow the SSH naming conventions so 'Remote' forwarding opens up a port on the server and forwards it to the given host and port starting from the client. Conversely, 'Local' forwarding opens up a port on the client and forwards incoming connection to the specified host and port from the server. You can specify an arbitrary number of each forward type. This function is particularly useful if you'd like to intercept traffic from the device, e.g., using an intercepting HTTP proxy. Assume your proxy is running on the client listens on port 8080 then you can define
@@ -16,6 +19,8 @@ The second tab of the settings dialog controls the optional port forwarding betw
 
 which will open port 8080 on the device and forwads all incoming connections to port 8080 on the host running idb. Now you simply configure the proxy on the device as `localhost:8080` and you are good to go!
 
+![SSH Port Forwarding](screenshots/idb_ssh_forwarding.png)
+
 
 ### External Applications
 Finally, the last tab of the prefrences allows you to set external editors which are currently limited to a SQLite editor.
@@ -23,6 +28,8 @@ Finally, the last tab of the prefrences allows you to set external editors which
 ## Connecting to the Device
 After all connection pramters are configured, you connect to the device by clicking the "USB Device" option in the "Devices" menu. This establishes the SSH connection. Once the connection succeeds a status dialog opens up which lists all the tools that idb requires to be installed on the device. Each tool can be installed by simply clicking the coresponding "Install" button. Once all tools are installed, close the dialog. Connecting to the device enables some of the basic functions such as the "Log" and the "Pasteboard" monitor. Different components of idb are activated when certain selections or actions are performed. 
 
+![Connect to Device](screenshots/idb_connect_to_usb.png)
+![Device Status](screenshots/idb_device_status.png)
 
 
 ## Selecting an Application
@@ -34,6 +41,8 @@ The next step after connecting to the device is to select the application you wo
 * Platform Version
 * SDK Version
 * Minimum OS Version
+
+![](screenshots/idb_connect_to_usb.png)
 
 
 ## Performing an Analysis of the Application Binary
@@ -74,6 +83,8 @@ The "Shared Libraries" tab allows you list all the external libraries the app re
 
 #### Strings
 Application binaries frequently include data of interest such as API keys, credentials, encryption keys, URLs, etc. The strings tab extracts all strings in the (decrypted!) application binary and displays them right in the UI.
+
+
 
 #### Class and Method Signature Dumping
 When reversing, instrumenting, or simply trying to understand an app, extracing all of the classes and method signatures is a great help. idb provides two methods for doing that based off of compiled iOS applications.  
