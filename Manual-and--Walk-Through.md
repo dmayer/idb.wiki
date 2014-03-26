@@ -76,8 +76,14 @@ Plist files are used  by most iOS application for structured data storage. Typic
 #### sqlite Databases
 Sqlite support is part of the iOS SDK since early on. Sqlite databases are stored on the file system (generally unencrypted) and can be queried using a limited set of SQL queries.
 
+![Listing SQLite Files](screenshots/idb_sqlite_files.png)
+
+
 #### Cache.db Files
 Another data leak is the automatic request and response caching performed by `NSURLConnection`. Specifically, it stores request and response data in `Cache.db`, an unencrypted sqlite database.
+
+![Listing Cache.db Files](screenshots/idb_cachedb_files.png)
+
 
 ### URL Handlers
 
@@ -107,25 +113,38 @@ When reversing, instrumenting, or simply trying to understand an app, extracing 
 ### File System Browser
 The file system browser provides an easy to use interface for browsing the app's sandbox. All directories and files are listed in a familar tree and list structure. The details pane at the bottom displays file permissions and the Data Protection class which applies to the file. This way one can easily verify that sensitive files are properly protected. Moreover, double-clicking on any file will automatically download and open it on the idb host with the application that is associated with the file extension. 
 
+![File System Browser](screenshots/idb_fs_browser.png)
+
+
 #### Git + Rsync
 In order to get a full mirror of the current application sandbox, the Git+Rsync function can be used. It uses rsync to create an exact mirror of the remote file system on the idb host. In additon, the entire directory structure is checked into a dedicated git repository. When performing subsequent syncs using Git+Rsync, new revisions are created in the git repo and thus changes in the application direcory can be tracked. 
 
-**Buttons***
 * Git+Rsync: Performs a sync and checks a new revision into git.
 * Open Folder: Opens the local mirror with the most recent revision checked out.
 * Open gitk: Opens gitk to explore the git repo.
+
+![Open Sync Folder](screenshots/idb_fs_browser_open.png)
+
+
+![Open gitk](screenshots/idb_fs_browser_gitk.png)
 
 
 ### iOS Log
 The Log tab can be used to view the syslog of the iDevice. Besides system messages, it also includes any log statements that apps produce using `NSLog` which often disclose sensitive data. Internally, the log view uses `idevicesyslog` which is part of [libmobiledevice](http://www.libimobiledevice.org/). Clicking the `start` button will launch `idevicesyslog` and stream severity-highlighted log messages right in idb. 
 
+![iOS Syslog](screenshots/idb_log.png)
+
 
 ### iOS Keychain
 idb provides a convenient way for dumping the content of the iOS keychain. Navigate to the "Keychain" tab and click the `Dump Keychain` button to extract and display all keychain entries. Under the hood idb uses the `keychain_dump` utility which is part of the [iphone-dataprotection](https://code.google.com/p/iphone-dataprotection/) forensics tools.
 
+![iOS keychain](screenshots/idb_keychain.png)
+
+
 ### Pasteboard Monitor
 The right-most tab provides a way to monitor the iOS Pasteboard in near real-time. By default, only the main (default) pastboard is monitored. By adding additional pasteboard names to the list on the right side, also private pasteboards can be monitored. After clicking the start button, a custom utility will watch for any changes to the iOS pasteboards. If a change is detected, the new pasteboard value and the corresponding time stamp are displayed on the left side of the tab.
 
+![iOS Pasteboard](screenshots/idb_pasteboard.png)
 
 
 
