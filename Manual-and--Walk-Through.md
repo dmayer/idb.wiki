@@ -1,7 +1,5 @@
-**DRAFT (under active editing)**
-
 ## Prerequisites
-Follow the [Getting Started]Getting Started] guide to configure your environment and install all of idb's prerequisites.
+Follow the [[Getting Started|Getting Started]] guide to configure your environment and install all of idb's prerequisites.
 
 ##  Setup
 
