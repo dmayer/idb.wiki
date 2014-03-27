@@ -86,11 +86,16 @@ Another data leak is the automatic request and response caching performed by `NS
 
 
 ### URL Handlers
+The URL handler tab provides two main functions. The first tab 'URL Schemes' can be used to list all URL schemes registered by the application. By clicking an entry in the list, it is transferred to the text box on the right side. Using that text box any URL handler can be invoked on the device. Simply enter the URL and click the 'Open' button.
 
-![Listing Registered URL Schemes](screenshots/idb_url_scehems.png)
+![Listing Registered URL Schemes](screenshots/idb_url.png)
 
 
 #### Basic Fuzzer
+Input received via URL schemes is often used in unsafe ways and can lead to vulnerabilities including memory corruption flaws. idb includes a basic fuzzer which can be used to fuzz input data via URL schemes. On the 'Fuzzer' tab the list on the upper left holds the list of fuzzz strings. Below, is a text box to specify the fuzz template. Use `$@$` to mark potential injection points. For example, if a valid URL is `dvia://configure?input1=hello&input2=woot` you could specify `dvia://configure?input1=$@$&input2=$@$` as the template to fuzz both of the intended inputs (of course you can fuzz any part of the URL you like). For each input, idb will cycle through all the possible fuzz inputs and launch the URL handler (which launches the app) and then wait for a few seconds before killing it. In order to detect a crash, idb monitors the `/var/mobile/Library/Logs/CrashReporter` folder for new crash reports for the application in question. The fuzz results re displayed on the right side: for each flag a Boolean value indicates if the app crashed (`true`) or not (`false`). If a crash occured, the crash report can be viewed using the XCode Organizer or similar tools. Obviousy, there is plenty of room for improvements here.
+
+![Example URL Scheme Fuzzer run](screenshots/idb_url_fuzzer.png)
+
 
 ### Application Binary
 Once "Analyze App Binary" was clicked on the left side of the GUI, the "Application Binary" tab becomes fully active. It provides three functions: display shared libraries, display strings, and extract class signatures and functions.
