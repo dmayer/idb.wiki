@@ -2,7 +2,7 @@ gidb is a tool to simplify some common tasks for iOS pentesting and research. It
 
 # Documentation
 * [[Getting Started|Getting Started]]
-* [[Walk Through  (under Development)|Walk Through]]
+* [[Manual and Walk-Through|Manual and  Walk-Through]]
 
 ## CLI version
 * [[idb Usage|https://github.com/dmayer/idb/wiki/CLI-Version:-Usage]]
