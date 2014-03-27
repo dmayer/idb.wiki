@@ -6,33 +6,34 @@ Follow the [[Getting Started|Getting Started]] guide to configure your environme
 ##  Setup
 
 ### Basic SSH Connectivity
-The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how you connect to your iDevice. The 'SSH direclty' option  performs a regular TCP connection to the devices's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is to forward the TCP connection via USB so the 'hostname' field becomes no longer relevant.
+The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how to connect to your iDevice. The 'SSH directly' option  performs a regular TCP connection to the device's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is forward the TCP connection via USB; so the 'hostname' field becomes no longer relevant.
 
 ![SSH Setting Dialog](screenshots/idb_ssh_connection_settings.png)
 
 
 ### SSH Port-Forwarding
-The second tab of the settings dialog controls the optional port forwarding between the host running idb ('client') and the iDevice ('server'). The forwarding settings follow the SSH naming conventions so 'Remote' forwarding opens up a port on the server and forwards it to the given host and port starting from the client. Conversely, 'Local' forwarding opens up a port on the client and forwards incoming connection to the specified host and port from the server. You can specify an arbitrary number of each forward type. This function is particularly useful if you'd like to intercept traffic from the device, e.g., using an intercepting HTTP proxy. Assume your proxy is running on the client listens on port 8080 then you can define
+The second tab of the settings dialog controls the optional port forwarding between the host running idb ('client') and the iDevice ('server'). The forwarding settings follow the SSH naming conventions so 'Remote' forwarding opens up a port on the server and forwards it to the given host and port starting from the client. Conversely, 'Local' forwarding opens up a port on the client and forwards incoming connection to the specified host and port on the server side. You can specify an arbitrary number of each forward type. This function is particularly useful for investigating traffic from the device, e.g., using an intercepting HTTP proxy. For example, assume your proxy is running on the client adn listens on port `8080` then you can define
 
 >     remote:8080 -> localhost:8080
 
-which will open port 8080 on the device and forwads all incoming connections to port 8080 on the host running idb. Now you simply configure the proxy on the device as `localhost:8080` and you are good to go!
+as a remote forward which will open port `8080` on the device and forwards all incoming connections to port `8080` on the host running idb. Now you simply configure the proxy server on the device as `localhost:8080` and you are good to go!
 
 ![SSH Port Forwarding](screenshots/idb_ssh_forwarding.png)
 
 
 ### External Applications
-Finally, the last tab of the prefrences allows you to set external editors which are currently limited to a SQLite editor.
+Finally, the last tab of the preferences allows you to set external editors which are currently limited to a SQLite editor.
 
 ## Connecting to the Device
-After all connection pramters are configured, you connect to the device by clicking the "USB Device" option in the "Devices" menu. This establishes the SSH connection. Once the connection succeeds a status dialog opens up which lists all the tools that idb requires to be installed on the device. Each tool can be installed by simply clicking the coresponding "Install" button. Once all tools are installed, close the dialog. Connecting to the device enables some of the basic functions such as the "Log" and the "Pasteboard" monitor. Different components of idb are activated when certain selections or actions are performed. 
+After all connection parameters are configured, you connect to the device by clicking the "USB Device" option in the "Devices" menu. This establishes the SSH connection via the specified method. Once the connection succeeds, a status dialog opens up which lists all the tools that idb requires on the device. Each tool can be installed by simply clicking the corresponding "Install" button. Once all tools are installed, close the dialog. Connecting to the device enables some of the basic functions such as the "Log" and the "Pasteboard" monitor. Different components of idb are activated when certain selections or actions are performed in the UI. 
 
-![Connect to Device](screenshots/idb_connect_to_usb.png)
+![Connect to Device](screenshots/idb_connect_to_usb.png )
+
 ![Device Status](screenshots/idb_device_status.png)
 
 
 ## Selecting an Application
-The next step after connecting to the device is to select the application you would like to assess. For this, you click on the "Select App..." button and select the desired application from the dialog. Note that additional functions have been enabled. In addition, some basic information on the application is extracted form its `Info.plist` file and displayed in the 'App Details' box:
+The next step after connecting to the device is selecting the application you would like to assess. For this, you click on the "Select App..." button and select the desired application from the dialog. Note that additional functions have now been enabled. In addition, some basic information on the application is extracted from its `Info.plist` file and displayed in the 'App Details' box:
 * Bundle ID
 * Bundle Name
 * UUID
@@ -49,50 +50,56 @@ The next step after connecting to the device is to select the application you wo
 
 
 ## Performing an Analysis of the Application Binary
-The last step to enable all of idb's function is to perform an analysis of the application binary by clicking 'Analyze Binary'. In adddition, this action will reveail some valuable information on the application binary. Specifically, it determines the following:
+In order to enable idb's remaining functions, the  analysis of the application binary has to be triggered by clicking the 'Analyze Binary' button. This will download  the application binary and perform some basic analysis to extract information such as:
 * `Encryption?`: Is a segment of the app marked as encrypted.
 * `Cryptid`: If so, which cryptid is assigned to that segments.
 * `PIE`: Is the application compiled as a Position-Independent Executable (PIE) and thus takes advantage of ASLR.
 * `Stack Canaries`: Are stack canaries enabled for the application.
 * `ARC`: Does the application use Automatic Reference Counting (ARC).
 
+If the application binary is encrypted, idb uses Stefan Esser's [dumpdecryoted](https://github.com/stefanesser/dumpdecrypted) to decrypt it before analyzing it.
+
 ![Application Binary Details](screenshots/idb_empty_binary_details.png)
 
 ![Application Binary Details](screenshots/idb_binary_details.png)
 
 
-
 ## Overview of idb's Functions
+Now that all functions of idb are enabled, let us walk through the different idb features.
 
 ### Data Storage
-The first tab of idb's interface provides an easy way to analyze data stored in common file types. At the moment, this includes plist files, sqlite database, and HTTP request caches (`Cache.db`). The functionality provided by idb for each of the file types is similiar: You can automatically search the entire app directory of the specific file type, list the results including their `DataProtection` class (encryption!), and view the files by simply double-clicking a result entry
+The first tab of idb's interface provides an easy way to analyze data stored in common file types. At the moment, this includes plist files, SQLite databases, and HTTP request caches (`Cache.db`). The functionality provided by idb for each of the file types is similar: You can automatically search the entire app directory for the specific file type, list the results including their `DataProtection` class (encryption!), and view the files by simply double-clicking a result entry. Click the "Refresh" button at the bottom to retrieve the list.
+
+In order to determine the `DataProtection` class, `idb` uses a small helper utility which is available at: https://github.com/dmayer/protectionclassviewer
 
 #### plist Files
-Plist files are used  by most iOS application for structured data storage. Typically they are accessed via iOS's `NSUserDefaults` which  are persisted on the file system in the form of `.plist` files (XML or binary). 
+Plist files are used  by most iOS application for structured data storage. Typically they are accessed via iOS's `NSUserDefaults` which automatically  persists the data on the file system in the form of `.plist` files (XML or binary). 
 
 ![Listing Plist Files](screenshots/idb_plist_files.png)
 
 
-#### sqlite Databases
-Sqlite support is part of the iOS SDK since early on. Sqlite databases are stored on the file system (generally unencrypted) and can be queried using a limited set of SQL queries.
+#### SQLite Databases
+SQLite support has been part of the iOS SDK since early on. SQLite databases are stored on the file system (generally unencrypted) and can be queried using a limited set of SQL.
 
 ![Listing SQLite Files](screenshots/idb_sqlite_files.png)
 
 
 #### Cache.db Files
-Another data leak is the automatic request and response caching performed by `NSURLConnection`. Specifically, it stores request and response data in `Cache.db`, an unencrypted sqlite database.
+The automatic request and response caching performed by `NSURLConnection` can disclose sensitive data on the file system. Specifically, it stores request and response data in a `Cache.db` file, an unencrypted sqlite database.
 
 ![Listing Cache.db Files](screenshots/idb_cachedb_files.png)
 
 
 ### URL Handlers
-The URL handler tab provides two main functions. The first tab 'URL Schemes' can be used to list all URL schemes registered by the application. By clicking an entry in the list, it is transferred to the text box on the right side. Using that text box any URL handler can be invoked on the device. Simply enter the URL and click the 'Open' button.
+The URL handler tab provides two main functions. The first tab 'URL Schemes' can be used to list all URL schemes registered by the application. By clicking an entry in the list, it is transferred to the text box on the right side. Using that text box any URL handler can be invoked on the device. Simply enter the URL and click the 'Open' button. Note that the device needs to be unlocked for the URL handler to trigger correctly.
 
 ![Listing Registered URL Schemes](screenshots/idb_url.png)
 
 
 #### Basic Fuzzer
-Input received via URL schemes is often used in unsafe ways and can lead to vulnerabilities including memory corruption flaws. idb includes a basic fuzzer which can be used to fuzz input data via URL schemes. On the 'Fuzzer' tab the list on the upper left holds the list of fuzzz strings. Below, is a text box to specify the fuzz template. Use `$@$` to mark potential injection points. For example, if a valid URL is `dvia://configure?input1=hello&input2=woot` you could specify `dvia://configure?input1=$@$&input2=$@$` as the template to fuzz both of the intended inputs (of course you can fuzz any part of the URL you like). For each input, idb will cycle through all the possible fuzz inputs and launch the URL handler (which launches the app) and then wait for a few seconds before killing it. In order to detect a crash, idb monitors the `/var/mobile/Library/Logs/CrashReporter` folder for new crash reports for the application in question. The fuzz results re displayed on the right side: for each flag a Boolean value indicates if the app crashed (`true`) or not (`false`). If a crash occured, the crash report can be viewed using the XCode Organizer or similar tools. Obviousy, there is plenty of room for improvements here.
+Input received via URL schemes is often used in unsafe ways which can lead to vulnerabilities including memory corruption flaws. idb includes a basic fuzzer that can be used to fuzz input data via URL schemes. On the 'Fuzzer' tab, the list on the upper left holds the list of fuzzz strings. Below, is a text box to specify the fuzz template. Use `$@$` to mark potential injection points. For example, if a valid URL is `dvia://configure?input1=hello&input2=woot` you could specify `dvia://configure?input1=$@$&input2=$@$` as the template to fuzz both of the intended inputs (of course you can fuzz any part of the URL you like). For each position, idb will cycle through all the possible fuzz inputs and launch the URL handler (which launches the app) and then wait for a few seconds before killing it. In order to detect a crash, idb monitors the `/var/mobile/Library/Logs/CrashReporter` folder for new crash reports for the application in question. 
+
+The fuzz results re displayed on the right side: for each input, a Boolean value indicates if the app crashed (`true`) or not (`false`). If a crash occurred, the crash report can be viewed using the XCode Organizer or similar tools. Obviously, there is plenty of room for improvements here.
 
 ![Example URL Scheme Fuzzer run](screenshots/idb_url_fuzzer.png)
 
@@ -101,7 +108,7 @@ Input received via URL schemes is often used in unsafe ways and can lead to vuln
 Once "Analyze App Binary" was clicked on the left side of the GUI, the "Application Binary" tab becomes fully active. It provides three functions: display shared libraries, display strings, and extract class signatures and functions.
 
 #### Shared Libraries
-The "Shared Libraries" tab allows you list all the external libraries the app references. This allows for the easy discovery of any suspicious frameworks tha may be in use by the app. Internally, idb uses `otool` to analyze the binary.
+The "Shared Libraries" tab allows you list all the external libraries the app references. This allows for the easy discovery of any suspicious frameworks that may be in use by the app. Internally, idb uses `otool` to analyze the binary. Since idb runs `otool` on the host, this is an OS X feature only at this point. There are [plans](../issues/12) for moving the analysis onto the device which will make the feature available for other platforms as well.
 
 ![Listing Shared Libraries](screenshots/idb_shared_libraries.png)
 
@@ -110,19 +117,23 @@ The "Shared Libraries" tab allows you list all the external libraries the app re
 #### Strings
 Application binaries frequently include data of interest such as API keys, credentials, encryption keys, URLs, etc. The strings tab extracts all strings in the (decrypted!) application binary and displays them right in the UI.
 
+![Strings](screenshots/idb_strings.png)
 
-
+<!--
+    Coming soon:
 #### Class and Method Signature Dumping
-When reversing, instrumenting, or simply trying to understand an app, extracing all of the classes and method signatures is a great help. idb provides two methods for doing that based off of compiled iOS applications.  
+When reversing, instrumenting, or simply trying to understand an app, extracting all of the classes and method signatures is a great help. idb provides two methods for doing that based off of compiled iOS applications.  
+
+-->
 
 ### File System Browser
-The file system browser provides an easy to use interface for browsing the app's sandbox. All directories and files are listed in a familar tree and list structure. The details pane at the bottom displays file permissions and the Data Protection class which applies to the file. This way one can easily verify that sensitive files are properly protected. Moreover, double-clicking on any file will automatically download and open it on the idb host with the application that is associated with the file extension. 
+The file system browser provides an easy to use interface for browsing the app's sandbox. All directories and files are listed in a familiar tree and list structure. The details pane at the bottom displays file permissions and the `DataProtection` class which applies to the file. This way one can easily verify that sensitive files are properly protected. Moreover, double-clicking on any file will automatically download and open it on the idb host with the application that is associated with the file extension. 
 
 ![File System Browser](screenshots/idb_fs_browser.png)
 
 
 #### Git + Rsync
-In order to get a full mirror of the current application sandbox, the Git+Rsync function can be used. It uses rsync to create an exact mirror of the remote file system on the idb host. In additon, the entire directory structure is checked into a dedicated git repository. When performing subsequent syncs using Git+Rsync, new revisions are created in the git repo and thus changes in the application direcory can be tracked. 
+In order to get a full mirror of the current application sandbox, the Git+Rsync function can be used. It uses rsync to create an exact mirror of the remote file system on the idb host. In addition, the entire directory structure is checked into a dedicated git repository. When performing subsequent syncs using Git+Rsync, new revisions are created in the git repo and thus changes in the application directory can be tracked. 
 
 * Git+Rsync: Performs a sync and checks a new revision into git.
 * Open Folder: Opens the local mirror with the most recent revision checked out.
@@ -135,21 +146,21 @@ In order to get a full mirror of the current application sandbox, the Git+Rsync 
 
 
 ### iOS Log
-The Log tab can be used to view the syslog of the iDevice. Besides system messages, it also includes any log statements that apps produce using `NSLog` which often disclose sensitive data. Internally, the log view uses `idevicesyslog` which is part of [libmobiledevice](http://www.libimobiledevice.org/). Clicking the `start` button will launch `idevicesyslog` and stream severity-highlighted log messages right in idb. 
+The Log tab can be used to view the syslog of the iDevice. Besides system messages, it also includes any log statements that apps produce using `NSLog` which often disclose sensitive data. Internally, the log view uses `idevicesyslog` which is part of [libmobiledevice](http://www.libimobiledevice.org/). Clicking the `start` button will launch `idevicesyslog` and stream severity-highlighted log messages right into idb. 
 
 ![iOS Syslog](screenshots/idb_log.png)
 
 
 ### iOS Keychain
-idb provides a convenient way for dumping the content of the iOS keychain. Navigate to the "Keychain" tab and click the `Dump Keychain` button to extract and display all keychain entries. Under the hood idb uses the `keychain_dump` utility which is part of the [iphone-dataprotection](https://code.google.com/p/iphone-dataprotection/) forensics tools.
+idb provides a convenient way for dumping the content of the iOS Keychain. Navigate to the "Keychain" tab and click the `Dump Keychain` button to extract and display all keychain entries. Under the hood idb uses the `keychain_dump` utility which is part of the [iphone-dataprotection](https://code.google.com/p/iphone-dataprotection/) forensics tools.
 
 ![iOS keychain](screenshots/idb_keychain.png)
 
 
 ### Pasteboard Monitor
-The right-most tab provides a way to monitor the iOS Pasteboard in near real-time. By default, only the main (default) pastboard is monitored. By adding additional pasteboard names to the list on the right side, also private pasteboards can be monitored. After clicking the start button, a custom utility will watch for any changes to the iOS pasteboards. If a change is detected, the new pasteboard value and the corresponding time stamp are displayed on the left side of the tab.
+The right-most tab provides a way to monitor the iOS Pasteboard in near real-time. By default, only the main (default) pasteboard is monitored. By adding additional pasteboard names to the list on the right side, also private pasteboards can be monitored. After clicking the start button, a custom utility will watch for any changes to the iOS pasteboards. If a change is detected, the new pasteboard value and the corresponding time stamp are displayed on the left side of the tab.
 
 ![iOS Pasteboard](screenshots/idb_pasteboard.png)
 
-
+In order to monitor the pasteboard,  `idb` uses a small helper utility which is available at: https://github.com/dmayer/pbwatcher
 
