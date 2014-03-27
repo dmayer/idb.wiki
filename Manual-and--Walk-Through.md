@@ -1,3 +1,5 @@
+This page provides an overview of idb's features and also acts as a basic manual for its use. Questions or improvements are welcome! 
+
 ## Prerequisites
 Follow the [[Getting Started|Getting Started]] guide to configure your environment and install all of idb's prerequisites.
 
