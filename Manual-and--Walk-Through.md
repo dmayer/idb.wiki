@@ -4,6 +4,7 @@ This page provides an overview of idb's features and also acts as a basic manual
 Follow the [[Getting Started|Getting Started]] guide to configure your environment and install all of idb's prerequisites.
 
 ##  Setup
+**Note:** When starting idb on OS X with ruby 2.1 the menu bar might not appear until you switch to a different app and back to idb. Any pointers on how to fix that would be greatly appreciated. 
 
 ### Basic SSH Connectivity
 The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how to connect to your iDevice. The 'SSH directly' option  performs a regular TCP connection to the device's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is forward the TCP connection via USB; so the 'hostname' field becomes no longer relevant.
