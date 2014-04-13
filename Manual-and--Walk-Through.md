@@ -7,13 +7,13 @@ Follow the [[Getting Started|Getting Started]] guide to configure your environme
 **Note:** When starting idb on OS X with ruby 2.1 the menu bar might not appear until you switch to a different app and back to idb. Any pointers on how to fix that would be greatly appreciated. 
 
 ### Basic SSH Connectivity
-The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how to connect to your iDevice. The 'SSH directly' option  performs a regular TCP connection to the device's SSH service while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is forward the TCP connection via USB; so the 'hostname' field becomes no longer relevant.
+The first time you star-up idb, visit the preference Dialog in the 'File' (or 'ruby') menu. In the 'Device Config' tab you can configure how to connect to your iDevice. The 'SSH directly' option  performs a regular TCP connection to the device's SSH <select></select>rvice while the 'SSH via USB' option uses [usbmuxd](http://cgit.sukimashita.com/usbmuxd.git/) to connect to your iDevice via USB. Note that you still need to have an SSH server running on the device even if you are connecting via USB. All that usbmuxd does is forward the TCP connection via USB; so the 'hostname' field becomes no longer relevant.
 
 ![SSH Setting Dialog](screenshots/idb_ssh_connection_settings.png)
 
 
 ### SSH Port-Forwarding
-The second tab of the settings dialog controls the optional port forwarding between the host running idb ('client') and the iDevice ('server'). The forwarding settings follow the SSH naming conventions so 'Remote' forwarding opens up a port on the server and forwards it to the given host and port starting from the client. Conversely, 'Local' forwarding opens up a port on the client and forwards incoming connection to the specified host and port on the server side. You can specify an arbitrary number of each forward type. This function is particularly useful for investigating traffic from the device, e.g., using an intercepting HTTP proxy. For example, assume your proxy is running on the client adn listens on port `8080` then you can define
+The second tab of the settings dialog controls the optional port forwarding between the host running idb ('client') and the iDevice ('server'). The forwarding settings follow the SSH naming conventions so 'Remote' forwarding opens up a port on the server and forwards it to the given host and port starting from the client. Conversely, 'Local' forwarding opens up a port on the client and forwards incoming connection to the specified host and port on the server side. You can specify an arbitrary number of each forward type. This function is particularly useful for investigating traffic from the device, e.g., using an intercepting HTTP proxy. For example, assume your proxy is running on the client and listens on port `8080` then you can define
 
 >     remote:8080 -> localhost:8080
 
@@ -145,6 +145,48 @@ In order to get a full mirror of the current application sandbox, the Git+Rsync 
 
 ![Open gitk](screenshots/idb_fs_browser_gitk.png)
 
+
+### Tools
+This tab groups several miscellaneous tools.
+
+![Tools](screenshots/idb_tools.png)
+
+#### Screenshot Utility
+The screen shot utility is a simple wizard that can be used to test whether an app is disclosing sensitive data in the automatic backgrounding screenshots taken by iOS. After starting the wizard, the "Launch Application" button can be used to launch the app under investigation (make sure the device screen is on and not locked):
+
+![Launch App](screenshots/idb_screenshot_launch.png)
+
+After clicking "Continue", the next screen asks you to background the application by clicking the home button on the device. Once you did, click "Continue" to see whether a screenshot was found. If it was, idb downloads it and allows you to open it in your default image viewer. If no screenshot is found, a corresponding message is displayed.
+
+![Screenshot found](screenshots/idb_screenshot_found.png)
+
+
+#### CA Certificate Manager
+Installing new CA certificates on the iDevice can be cumbersome at times. This function aims at making the process faster by automatically making the respective certificate accessible to the iDevice. 
+
+First, if your iDevice is set up to go through [Burp Suite](http://www.portswigger.net/burp/), clicking "Install Burp Cert" will automatically launch a URL handler on the device which redirects to `http://burp/cert` and allows the installation of the Burp CA cert with one click (make sure the device screen is on and not locked). 
+
+![Burp CA Install](screenshots/idb_burp_cert.png)
+
+![iOS Cert Install Dialog](screenshots/idb_cert_install_screen.png)
+
+Second, for all other certificates, you can use the "Certificate Manager". 
+
+![idb cert manager](screenshots/idb_cert_manager_empty.png)
+
+In order to install a new certificate, click on "Import" and select the desired certificate file. Both PEM and DER formats are supported. After selecting the file, idb will internally serve the file on an HTTP server and trigger a URL handler on the device in order to install it. After installation, use the "Refresh" button to update the certificate list.
+
+![idb cert manager](screenshots/idb_cert_manager.png)
+
+Finally, clicking "Delete", will remove the file from the iDevice's trust store.
+
+
+#### /etc/hosts File Editor
+The `/etc/hosts` file editor provides a simple way to modify the host applications connect to. In order to intercept traffic for an app, one would typically use a tool such as [Burp Suite](http://www.portswigger.net/burp/) and set the iOS system proxy to make the app connect to it. However, when the app does not respect proxy settings or communicates via non-HTTP protocols, this may fail. In these instances modifying the `/etc/hosts` may help in pointing the app at a running proxy instance which then forwards traffic to the actual server expected by the app. 
+
+idb's interface is very simple. The "Load" button retrieves the current `/etc/hosts` file from the device and displays it. After making the desired modifications, clicking "Save" will store the new file on the device.
+
+![Hosts File Editor](screenshots/idb_hosts_file.png)
 
 ### iOS Log
 The Log tab can be used to view the syslog of the iDevice. Besides system messages, it also includes any log statements that apps produce using `NSLog` which often disclose sensitive data. Internally, the log view uses `idevicesyslog` which is part of [libmobiledevice](http://www.libimobiledevice.org/). Clicking the `start` button will launch `idevicesyslog` and stream severity-highlighted log messages right into idb. 
