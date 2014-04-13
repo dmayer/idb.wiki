@@ -120,12 +120,19 @@ Application binaries frequently include data of interest such as API keys, crede
 
 ![Strings](screenshots/idb_strings.png)
 
-<!--
-    Coming soon:
 #### Class and Method Signature Dumping
-When reversing, instrumenting, or simply trying to understand an app, extracting all of the classes and method signatures is a great help. idb provides two methods for doing that based off of compiled iOS applications.  
+When reversing, instrumenting, or simply trying to understand an app, knowing all of the classes and method signatures of the app is of great help. idb provides a convenient way for obtaining these from compiled iOS applications. Under the hood, this function uses `cycript` and the `weak_classdump` [script by Elias Limneos](https://github.com/limneos/weak_classdump). To use this, simply click the "Dump Classes" button in idb while the device is unlocked.
 
--->
+![Weak Classdump](screenshots/idb_classdump.png)
+
+This will launch the app with cycript attached and dump all the class information. Depending on the size of the application, this process will take up to several minutes. There is no visual feedback that class information is being dumped, but the device will play the "locking" sound once the dump is complete. In some rare instances the app may crash during this process which may lead to an incomplete class dump.
+
+![Please wait](screenshots/idb_classdump_dumping.png)
+
+At any time during the process the "List Results" button can be used to retrieve all of the class information that has been collected thus far. To gain a full list, you should wait until the execution of `weak_classdump` is finished. The results will look similar to this:
+
+![Classdump Results ](screenshots/idb_classdump_results.png)
+
 
 ### File System Browser
 The file system browser provides an easy to use interface for browsing the app's sandbox. All directories and files are listed in a familiar tree and list structure. The details pane at the bottom displays file permissions and the `DataProtection` class which applies to the file. This way one can easily verify that sensitive files are properly protected. Moreover, double-clicking on any file will automatically download and open it on the idb host with the application that is associated with the file extension. 
