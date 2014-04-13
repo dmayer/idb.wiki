@@ -1,4 +1,4 @@
-This page provides an overview of idb's features and also acts as a basic manual for its use. Questions or improvements are welcome! 
+This page provides an overview of idb's features and also acts as a basic manual for its use. Questions or improvements are welcome! To illustrate the features of idb, the screenshots are based on the analysis of either [iGoat](https://www.owasp.org/index.php/OWASP_iGoat_Project)  or the [Damn Vulnerable iOS Application (DVIA)](http://damnvulnerableiosapp.com/) which are both great resources to familiarize yourself with iOS app vulnerabilities.
 
 ## Prerequisites
 Follow the [[Getting Started|Getting Started]] guide to configure your environment and install all of idb's prerequisites.
