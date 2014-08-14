@@ -4,6 +4,7 @@
   * **Shared library support is required!** 
     * Under `rvm` use `--enable-shared` when installing ruby.
     * Under `ruby-install`/`chruby` use `-- --enable-shared` when installing ruby.
+    * Under `ruby-build`/`rbenv` with `ruby-build` use `CONFIGURE_OPTS=--enable-shared [command]` when installing Ruby.
 * `gem install bundler`
 * `brew install qt cmake usbmuxd libimobiledevice`
 * `git clone --recursive https://github.com/dmayer/idb.git`
