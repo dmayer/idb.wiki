@@ -1,6 +1,6 @@
 ## Quickstart OS X
 
-* Install ruby (1.9.3 and 2.1 are known to work. **Don't use 2.0** 2.2.3 also successfully tested)
+* Install ruby (1.9.3 and 2.1 or 2.2 are known to work. **Don't use 2.0**)
   * **Shared library support is required!** 
     * Under `rvm` use `--enable-shared` when installing ruby.
     * Under `ruby-install`/`chruby` use `-- --enable-shared` when installing ruby.
